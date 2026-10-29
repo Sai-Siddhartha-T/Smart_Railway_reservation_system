@@ -9,11 +9,17 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 public class ReservationServiceTest {
 
@@ -38,7 +44,7 @@ public class ReservationServiceTest {
         train.setFare(BigDecimal.valueOf(500.00));
 
         when(trainRepository.findById(1L)).thenReturn(Optional.of(train));
-        when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> invocation.getArgument(0, Reservation.class));
 
         Reservation result = reservationService.createReservation(1L, "John Doe", "AC");
 
@@ -46,7 +52,8 @@ public class ReservationServiceTest {
         assertEquals("John Doe", result.getPassengerName());
         assertEquals("CONFIRMED", result.getStatus());
         assertEquals(9, train.getTotalSeats());
-        assertTrue(result.getReservationCode().startsWith("PNR-"));
+        assertNotNull(result.getReservationCode());
+        assertTrue(Objects.requireNonNull(result.getReservationCode()).startsWith("PNR-"));
         verify(trainRepository).save(train);
         verify(reservationRepository).save(any(Reservation.class));
     }
@@ -63,7 +70,8 @@ public class ReservationServiceTest {
             reservationService.createReservation(1L, "Jane Doe", "ECONOMY");
         });
 
-        assertTrue(ex.getMessage().contains("No seats available"));
+        assertNotNull(ex.getMessage());
+        assertTrue(Objects.requireNonNull(ex.getMessage()).contains("No seats available"));
     }
 
     @Test
@@ -78,10 +86,11 @@ public class ReservationServiceTest {
         res.setStatus("CONFIRMED");
 
         when(reservationRepository.findByReservationCode("PNR-TEST")).thenReturn(Optional.of(res));
-        when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(reservationRepository.save(any(Reservation.class))).thenAnswer(invocation -> invocation.getArgument(0, Reservation.class));
 
         Reservation cancelled = reservationService.cancelReservation("PNR-TEST");
 
+        assertNotNull(cancelled);
         assertEquals("CANCELLED", cancelled.getStatus());
         assertEquals(6, train.getTotalSeats());
         assertNotNull(cancelled.getCancelledAt());
@@ -100,7 +109,8 @@ public class ReservationServiceTest {
             reservationService.cancelReservation("PNR-CANCELLED");
         });
 
-        assertTrue(ex.getMessage().contains("already cancelled"));
+        assertNotNull(ex.getMessage());
+        assertTrue(Objects.requireNonNull(ex.getMessage()).contains("already cancelled"));
     }
 
     @Test
@@ -111,6 +121,7 @@ public class ReservationServiceTest {
             reservationService.cancelReservation("PNR-GHOST");
         });
 
-        assertTrue(ex.getMessage().contains("Reservation not found"));
+        assertNotNull(ex.getMessage());
+        assertTrue(Objects.requireNonNull(ex.getMessage()).contains("Reservation not found"));
     }
 }
