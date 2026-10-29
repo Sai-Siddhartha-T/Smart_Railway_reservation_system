@@ -1,17 +1,21 @@
 # .gitignore
-# Maven & Java
-/target/
+
+# Maven & Java build artifacts
+target/
 *.log
 *.class
 *.jar
 *.war
 *.ear
-# Node
+
+# Node.js
 node_modules/
-/.next/
+.next/
 npm-debug.log
 yarn-debug.log
 yarn-error.log
+pnpm-debug.log
+
 # Python
 __pycache__/
 *.pyc
@@ -20,13 +24,23 @@ __pycache__/
 env/
 venv/
 .venv/
+*.egg-info/
+
 # Docker
 *.tar
 *.img
+
 # IDEs
 .idea/
 *.iml
-.vscode/
+.vscode/settings.json
+*.swp
+*.swo
+
 # OS
 .DS_Store
 Thumbs.db
+
+# Environment — .env is tracked intentionally with placeholder values
+# Real secrets should be in .env.local (not tracked)
+.env.local

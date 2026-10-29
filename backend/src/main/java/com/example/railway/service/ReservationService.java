@@ -71,7 +71,8 @@ public class ReservationService {
                 .orElseThrow(() -> new IllegalArgumentException("Reservation not found with code: " + code));
 
         if ("CANCELLED".equalsIgnoreCase(reservation.getStatus())) {
-            return reservation; // Already cancelled
+            throw new IllegalStateException(
+                "Reservation '" + code + "' is already cancelled and cannot be cancelled again.");
         }
 
         reservation.setStatus("CANCELLED");

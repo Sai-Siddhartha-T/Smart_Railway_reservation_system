@@ -88,5 +88,31 @@ public class ReservationServiceTest {
         assertNotNull(cancelled.getCancelledAt());
         verify(trainRepository).save(train);
     }
+
+    @Test
+    public void testDoubleCancellationThrowsException() {
+        Reservation res = new Reservation();
+        res.setReservationCode("PNR-CANCELLED");
+        res.setStatus("CANCELLED");
+
+        when(reservationRepository.findByReservationCode("PNR-CANCELLED")).thenReturn(Optional.of(res));
+
+        IllegalStateException ex = assertThrows(IllegalStateException.class, () -> {
+            reservationService.cancelReservation("PNR-CANCELLED");
+        });
+
+        assertTrue(ex.getMessage().contains("already cancelled"));
+    }
+
+    @Test
+    public void testCancelNonExistentCodeThrowsException() {
+        when(reservationRepository.findByReservationCode("PNR-GHOST")).thenReturn(Optional.empty());
+
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> {
+            reservationService.cancelReservation("PNR-GHOST");
+        });
+
+        assertTrue(ex.getMessage().contains("Reservation not found"));
+    }
 }
 

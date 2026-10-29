@@ -1,8 +1,0 @@
-/app/src/main/java/com/example/railway/model/Reservation.java
-/app/src/main/java/com/example/railway/repository/TrainRepository.java
-/app/src/main/java/com/example/railway/controller/TrainController.java
-/app/src/main/java/com/example/railway/model/Train.java
-/app/src/main/java/com/example/railway/RailwayBackendApplication.java
-/app/src/main/java/com/example/railway/controller/ReservationController.java
-/app/src/main/java/com/example/railway/service/ReservationService.java
-/app/src/main/java/com/example/railway/repository/ReservationRepository.java

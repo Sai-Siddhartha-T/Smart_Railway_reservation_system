@@ -4,6 +4,7 @@ pipeline {
     environment {
         REGISTRY = "local"
         IMAGE_TAG = "latest"
+        BACKEND_PORT = "${env.BACKEND_PORT ?: '8085'}"
     }
 
     stages {
@@ -76,7 +77,7 @@ pipeline {
             steps {
                 echo 'Awaiting services readiness...'
                 sleep time: 15, unit: 'SECONDS'
-                sh 'curl -f http://localhost:8080/actuator/health || exit 1'
+                sh 'curl -f http://localhost:${BACKEND_PORT}/actuator/health || curl -f http://localhost:8080/actuator/health || exit 1'
                 sh 'curl -f http://localhost:8000/health || exit 1'
                 sh 'curl -f http://localhost:3000 || exit 1'
             }

@@ -65,6 +65,8 @@ public class ReservationController {
         try {
             Reservation reservation = reservationService.cancelReservation(code);
             return ResponseEntity.ok(reservation);
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", e.getMessage()));
         } catch (Exception e) {

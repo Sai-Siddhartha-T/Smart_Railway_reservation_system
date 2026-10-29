@@ -1,16 +1,12 @@
 package com.example.railway.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Objects;
 
 @Entity
 @Table(name = "trains")
-@Getter
-@Setter
 public class Train {
 
     @Id

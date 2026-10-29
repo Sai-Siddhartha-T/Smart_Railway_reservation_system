@@ -74,11 +74,11 @@ export default function AdminPage() {
           <div className="text-xs text-slate-500 space-y-1 pt-2 border-t border-slate-100">
             <div className="flex justify-between">
               <span>Endpoint:</span>
-              <span className="font-mono text-slate-700">:8085/actuator/health</span>
+              <span className="font-mono text-slate-700">{process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8085'}/actuator/health</span>
             </div>
             <div className="flex justify-between">
               <span>Metrics:</span>
-              <a href="http://localhost:8085/actuator/prometheus" target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-mono">
+              <a href={`${process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8085'}/actuator/prometheus`} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline flex items-center gap-1 font-mono">
                 /actuator/prometheus <ExternalLink className="w-3 h-3" />
               </a>
             </div>
