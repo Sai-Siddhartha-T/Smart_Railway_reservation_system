@@ -1,0 +1,32 @@
+# .gitignore
+# Maven & Java
+/target/
+*.log
+*.class
+*.jar
+*.war
+*.ear
+# Node
+node_modules/
+/.next/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+# Docker
+*.tar
+*.img
+# IDEs
+.idea/
+*.iml
+.vscode/
+# OS
+.DS_Store
+Thumbs.db

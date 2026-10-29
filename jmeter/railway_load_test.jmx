@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.5">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Railway Reservation Load Test" enabled="true">
+      <stringProp name="TestPlan.comments">Performance test covering key API endpoints.</stringProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="HOST" elementType="Argument">
+            <stringProp name="Argument.name">HOST</stringProp>
+            <stringProp name="Argument.value">localhost</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+          <elementProp name="PORT" elementType="Argument">
+            <stringProp name="Argument.name">PORT</stringProp>
+            <stringProp name="Argument.value">${__P(PORT,8085)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+          <elementProp name="API_KEY" elementType="Argument">
+            <stringProp name="Argument.name">API_KEY</stringProp>
+            <stringProp name="Argument.value"></stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+        </collectionProp>
+      </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Load Thread Group" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">10</stringProp>
+        </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+        <stringProp name="ThreadGroup.num_threads">5</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">10</stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"></stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <!-- Train Search -->
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Train Search" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+          <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+          <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/api/trains/search</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <!-- Train Availability -->
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Train Availability" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+          <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+          <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/api/trains/${TRAIN_ID}/availability</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <!-- Reservation Creation -->
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Create Reservation" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="body" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.name"></stringProp>
+                <stringProp name="Argument.value">{\"trainId\":\"${TRAIN_ID}\",\"passengerName\":\"John Doe\",\"seatClass\":\"ECONOMY\"}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+                <boolProp name="HTTPArgument.use_equals">true</boolProp>
+              </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+            </collectionProp>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+          <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+          <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/api/reservations</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">utf-8</stringProp>
+          <stringProp name="HTTPSampler.pathExtension"></stringProp>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Authorization Header" enabled="true">
+      <collectionProp name="HeaderManager.headers">
+        <elementProp name="Authorization" elementType="Header">
+          <stringProp name="Header.name">Authorization</stringProp>
+          <stringProp name="Header.value">Bearer ${API_KEY}</stringProp>
+        </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+      </collectionProp>
+    </HeaderManager>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <!-- Reservation Lookup -->
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Lookup Reservation" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">false</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+          <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+          <stringProp name="HTTPSampler.port">${PORT}</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/api/reservations/abc123</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <!-- AI Assistant Request -->
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="AI Assistant Query" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="body" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.name"></stringProp>
+                <stringProp name="Argument.value">{\"query\":\"Recommend a train from CityA to CityB tomorrow\"}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+                <boolProp name="HTTPArgument.use_equals">true</boolProp>
+              </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+            </collectionProp>
+          </elementProp>
+<elementProp name="TRAIN_ID" elementType="Argument">
+  <stringProp name="Argument.name">TRAIN_ID</stringProp>
+  <stringProp name="Argument.value">12345</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="RESERVATION_ID" elementType="Argument">
+  <stringProp name="Argument.name">RESERVATION_ID</stringProp>
+  <stringProp name="Argument.value">abc123</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+<elementProp name="AI_PORT" elementType="Argument">
+  <stringProp name="Argument.name">AI_PORT</stringProp>
+  <stringProp name="Argument.value">8000</stringProp>
+  <stringProp name="Argument.metadata">=</stringProp>
+</elementProp>
+          <stringProp name="HTTPSampler.domain">${HOST}</stringProp>
+          <stringProp name="HTTPSampler.port">8000</stringProp>
+          <stringProp name="HTTPSampler.protocol">http</stringProp>
+          <stringProp name="HTTPSampler.path">/assistant/query</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">utf-8</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <!-- Listeners -->
+        <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <boolProp name="time">true</boolProp>
+              <boolProp name="latency">true</boolProp>
+              <boolProp name="timestamp">true</boolProp>
+              <boolProp name="success">true</boolProp>
+              <boolProp name="label">true</boolProp>
+              <boolProp name="code">true</boolProp>
+              <boolProp name="message">true</boolProp>
+              <boolProp name="threadName">true</boolProp>
+              <boolProp name="dataType">true</boolProp>
+              <boolProp name="encoding">false</boolProp>
+              <boolProp name="assertions">true</boolProp>
+              <boolProp name="subresults">true</boolProp>
+              <boolProp name="responseData">false</boolProp>
+              <boolProp name="samplerData">false</boolProp>
+              <boolProp name="xml">false</boolProp>
+              <boolProp name="fieldNames">false</boolProp>
+              <boolProp name="responseHeaders">false</boolProp>
+              <boolProp name="requestHeaders">false</boolProp>
+              <boolProp name="responseDataOnError">false</boolProp>
+              <boolProp name="saveAssertionResultsFailureMessage">false</boolProp>
+              <boolProp name="url">false</boolProp>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="HTML Report" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <boolProp name="time">true</boolProp>
+              <boolProp name="latency">true</boolProp>
+              <boolProp name="timestamp">true</boolProp>
+              <boolProp name="success">true</boolProp>
+              <boolProp name="label">true</boolProp>
+              <boolProp name="code">true</boolProp>
+              <boolProp name="message">true</boolProp>
+              <boolProp name="threadName">true</boolProp>
+              <boolProp name="dataType">true</boolProp>
+              <boolProp name="encoding">false</boolProp>
+              <boolProp name="assertions">true</boolProp>
+              <boolProp name="subresults">true</boolProp>
+              <boolProp name="responseData">false</boolProp>
+              <boolProp name="samplerData">false</boolProp>
+              <boolProp name="xml">false</boolProp>
+              <boolProp name="fieldNames">false</boolProp>
+              <boolProp name="responseHeaders">false</boolProp>
+              <boolProp name="requestHeaders">false</boolProp>
+              <boolProp name="responseDataOnError">false</boolProp>
+              <boolProp name="saveAssertionResultsFailureMessage">false</boolProp>
+              <boolProp name="url">false</boolProp>
+            </value>
+          </objProp>
+          <stringProp name="filename"></stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
