@@ -7,7 +7,6 @@ import com.example.railway.repository.TrainRepository;
 import com.example.railway.service.ReservationService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
 
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -115,4 +114,3 @@ public class ReservationServiceTest {
         assertTrue(ex.getMessage().contains("Reservation not found"));
     }
 }
-
