@@ -23,6 +23,15 @@ pipeline {
             }
         }
 
+        stage('Java 25 Runtime') {
+            steps {
+                echo 'Checking that the Jenkins agent uses Java 25...'
+                sh '''
+                    java -version 2>&1 | grep -Eq 'version "25([.]|")'
+                '''
+            }
+        }
+
         stage('Backend Build & Test') {
             steps {
                 dir('backend') {

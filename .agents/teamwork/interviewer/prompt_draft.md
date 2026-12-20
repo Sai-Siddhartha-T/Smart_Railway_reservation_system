@@ -6,7 +6,7 @@ Integrity mode: development
 ## Requirements
 
 ### R1. Full-Stack Railway Reservation Application
-Build a responsive Next.js frontend and a Java 21 Spring Boot REST API with PostgreSQL storage. The frontend provides a homepage, train search, availability checking, reservation creation, confirmation page with unique reference, booking history, cancellation, and reservation lookup. The backend enforces transactional booking with overbooking prevention, seat inventory consistency, and serves as the source of truth for availability, fares, and booking state.
+Build a responsive Next.js frontend and a Java 25 Spring Boot REST API with PostgreSQL storage. The frontend provides a homepage, train search, availability checking, reservation creation, confirmation page with unique reference, booking history, cancellation, and reservation lookup. The backend enforces transactional booking with overbooking prevention, seat inventory consistency, and serves as the source of truth for availability, fares, and booking state.
 
 ### R2. AI Travel Assistant Microservice
 Build an independent Python FastAPI microservice utilizing LangChain and ChatGroq for natural-language travel inquiries, train search, and availability checks via controlled Spring Boot REST API tools. The assistant uses backend responses as the source of truth, never fabricates records, requires explicit user confirmation before booking or cancellation actions, handles provider failures and rate limits gracefully, and remains optional so core reservation functions continue working if Groq is unavailable.

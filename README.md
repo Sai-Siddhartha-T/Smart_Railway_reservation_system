@@ -1,7 +1,7 @@
 # 🚆 AI-Enabled Railway Reservation System
 ### CI/CD Automation • Containerized Microservices • Real-Time Observability • JMeter Load Testing
 
-A modern, production-grade Railway Reservation System built with **Java 21 Spring Boot 3**, **Python 3.12 FastAPI + LangChain + Groq LLM**, and a **Next.js 14 React + Tailwind CSS** frontend. Fully containerized with **Docker Compose**, monitored in real-time with **Prometheus & Grafana**, and automated via a **Jenkins CI/CD Pipeline**.
+A modern, production-grade Railway Reservation System built with **Java 25 Spring Boot 3**, **Python 3.12 FastAPI + LangChain + Groq LLM**, and a **Next.js 14 React + Tailwind CSS** frontend. Fully containerized with **Docker Compose**, monitored in real-time with **Prometheus & Grafana**, and automated via a **Jenkins CI/CD Pipeline**.
 
 ---
 
@@ -16,7 +16,7 @@ A modern, production-grade Railway Reservation System built with **Java 21 Sprin
                       REST API /  │                │ Natural Language Queries
                                   ▼                ▼
 ┌──────────────────────────────────────┐     ┌──────────────────────────────────────┐
-│  Spring Boot 3 Backend API (Java 21) │◄────┤     FastAPI AI Microservice (Py 3.12)│
+│  Spring Boot 3 Backend API (Java 25) │◄────┤     FastAPI AI Microservice (Py 3.12)│
 │       (Port 8080 / Actuator)         │Tool │       LangChain + Groq LLM           │
 └──────────────────┬───────────────────┘Calls└──────────────────┬───────────────────┘
                    │                                            │
@@ -45,9 +45,9 @@ A modern, production-grade Railway Reservation System built with **Java 21 Sprin
 | **Passenger Web UI** | `http://localhost:3000` | Search trains, book tickets, check PNR |
 | **AI Travel Assistant** | `http://localhost:3000/assistant` | Sidecar: `sidecar://ai-assistant` |
 | **Observability Portal** | `http://localhost:3000/admin` | System health overview |
-| **Backend REST API** | `http://localhost:8080/api/trains` | Spring Boot 3 REST service |
-| **Backend Actuator Health** | `http://localhost:8080/actuator/health` | Service health details |
-| **Backend Prometheus Metrics**| `http://localhost:8080/actuator/prometheus` | Raw Micrometer Prometheus feed |
+| **Backend REST API** | `http://localhost:8085/api/trains` | Spring Boot 3 REST service |
+| **Backend Actuator Health** | `http://localhost:8085/actuator/health` | Service health details |
+| **Backend Prometheus Metrics**| `http://localhost:8085/actuator/prometheus` | Raw Micrometer Prometheus feed |
 | **AI Microservice Health** | `http://localhost:8000/health` | FastAPI health status |
 | **AI Prometheus Metrics** | `http://localhost:8000/metrics` | FastAPI Prometheus metrics |
 | **PostgreSQL Web GUI (Adminer)**| `http://localhost:8082` | **System:** PostgreSQL, **Server:** `postgres`, **User:** `railway`, **Pass:** `railway_pass`, **DB:** `railway` |
@@ -56,31 +56,7 @@ A modern, production-grade Railway Reservation System built with **Java 21 Sprin
 
 ---
 
-## 🔑 Environment Configuration (`.env`)
 
-A comprehensive `.env` file is generated in the root directory. To customize API keys or ports:
-
-```bash
-# 1. Groq LLM Settings (Free API key at https://console.groq.com)
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=llama-3.3-70b-versatile
-
-# 2. Service Endpoints
-BACKEND_URL=http://backend:8080/api
-NEXT_PUBLIC_BACKEND_URL=http://localhost:8080
-NEXT_PUBLIC_AI_URL=http://localhost:8000
-
-# 3. PostgreSQL Database
-POSTGRES_DB=railway
-POSTGRES_USER=railway
-POSTGRES_PASSWORD=railway_pass
-SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/railway
-SPRING_DATASOURCE_USERNAME=railway
-SPRING_DATASOURCE_PASSWORD=railway_pass
-
-# 4. Observability Credentials
-GRAFANA_ADMIN_USER=admin
-GRAFANA_ADMIN_PASSWORD=admin
 ```
 
 > **Note on AI Assistant Fallback:** If `GROQ_API_KEY` is not provided or upstream rate limits are encountered, the AI assistant automatically falls back to an internal rule-based engine that queries the backend train database directly. Train booking and search remain 100% operational regardless of Groq availability.
@@ -142,19 +118,19 @@ docker compose down
 
 ```bash
 # Check Backend Health
-curl http://localhost:8080/actuator/health
+curl http://localhost:8085/actuator/health
 
 # List all active trains
-curl http://localhost:8080/api/trains
+curl http://localhost:8085/api/trains
 
 # Search trains between Pune and Mumbai
-curl "http://localhost:8080/api/trains/search?source=Pune&destination=Mumbai"
+curl "http://localhost:8085/api/trains/search?source=Pune&destination=Mumbai"
 
 # Check seat availability for Train #1
-curl http://localhost:8080/api/trains/1/availability
+curl http://localhost:8085/api/trains/1/availability
 
 # Create a new reservation
-curl -X POST http://localhost:8080/api/reservations \
+curl -X POST http://localhost:8085/api/reservations \
   -H "Content-Type: application/json" \
   -d '{"trainId": 1, "passengerName": "Ananya Roy", "seatClass": "AC"}'
 

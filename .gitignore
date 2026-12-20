@@ -26,6 +26,10 @@ venv/
 .venv/
 *.egg-info/
 
+.env
+.env.*
+!.env.example
+
 # Docker
 *.tar
 *.img

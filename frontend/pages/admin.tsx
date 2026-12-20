@@ -62,7 +62,7 @@ export default function AdminPage() {
               </div>
               <div>
                 <h3 className="font-bold text-slate-900">Backend API</h3>
-                <span className="text-xs text-slate-400">Spring Boot 3 (Java 21)</span>
+                <span className="text-xs text-slate-400">Spring Boot 3 (Java 25)</span>
               </div>
             </div>
             <span className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
@@ -187,4 +187,3 @@ export default function AdminPage() {
     </div>
   );
 }
-

@@ -31,7 +31,7 @@ services:
       postgres:
         condition: service_healthy
 
-  # 3. Spring Boot Backend API (Java 21)
+  # 3. Spring Boot Backend API (Java 25)
   backend:
     build:
       context: ./backend
@@ -42,6 +42,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/railway
       SPRING_DATASOURCE_USERNAME: railway
       SPRING_DATASOURCE_PASSWORD: railway_pass
+      FRONTEND_ALLOWED_ORIGIN: ${FRONTEND_ALLOWED_ORIGIN:-http://localhost:3000}
       MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,prometheus,metrics
     depends_on:
       postgres:
@@ -79,6 +80,9 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_BACKEND_URL: ${NEXT_PUBLIC_BACKEND_URL:-http://localhost:8085}
+        NEXT_PUBLIC_AI_URL: ${NEXT_PUBLIC_AI_URL:-http://localhost:8000}
     container_name: railway-frontend
     restart: unless-stopped
     environment:
